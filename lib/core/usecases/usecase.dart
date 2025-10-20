@@ -1,0 +1,16 @@
+import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
+import '../error/failures.dart';
+
+/// Base class for all use cases
+/// [Type] - The type of the return value
+/// [Params] - The type of the parameters
+abstract class UseCase<Type, Params> {
+  Future<Either<Failure, Type>> call(Params params);
+}
+
+/// Use this class when the use case doesn't need parameters
+class NoParams extends Equatable {
+  @override
+  List<Object> get props => [];
+}
